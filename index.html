@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERPUNK ORACLE // 赛博决策仪</title>
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-pink: #ff007f;
+            --dark-bg: #0a0a12;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 6px 100%;
+        }
+
+        /* 赛博朋克外框 */
+        .oracle-container {
+            border: 3px solid var(--neon-cyan);
+            padding: 40px;
+            background: rgba(10, 10, 18, 0.85);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2), inset 0 0 20px rgba(0, 243, 255, 0.1);
+            border-radius: 4px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        /* 装饰性角标 */
+        .oracle-container::before {
+            content: "SYSTEM: READY";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--dark-bg);
+            padding: 0 10px;
+            font-size: 12px;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px var(--neon-cyan);
+            letter-spacing: 4px;
+            color: #fff;
+        }
+
+        /* 核心显示区域 */
+        .display-window {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px dashed var(--neon-pink);
+            margin-bottom: 40px;
+            padding: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--neon-pink);
+            text-shadow: 0 0 8px var(--neon-pink);
+            overflow: hidden;
+        }
+
+        .glitch-text {
+            animation: pulse 1s infinite;
+        }
+
+        /* 霓虹闪烁按钮 */
+        .cyber-btn {
+            background: transparent;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 3px;
+            position: relative;
+            transition: all 0.2s ease;
+            text-shadow: 0 0 5px var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+            outline: none;
+        }
+
+        .cyber-btn:hover {
+            background: var(--neon-cyan);
+            color: var(--dark-bg);
+            box-shadow: 0 0 25px var(--neon-cyan);
+            text-shadow: none;
+        }
+
+        .cyber-btn:active {
+            transform: scale(0.95);
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 25px var(--neon-pink);
+        }
+
+        /* 疯狂闪烁时的动画状态 */
+        .shuffling {
+            animation: flash 0.1s infinite;
+            color: #fff !important;
+            text-shadow: 0 0 15px var(--neon-cyan), 0 0 30px var(--neon-pink) !important;
+            font-size: 2.2rem;
+        }
+
+        @keyframes flash {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="oracle-container">
+        <h1>决策矩阵 // ORACLE</h1>
+        <div class="display-window">
+            <span id="result-text" class="glitch-text">等待指令输入...</span>
+        </div>
+        <button class="cyber-btn" id="action-btn" onclick="initiateOracle()">注入灵魂</button>
+    </div>
+
+    <script>
+        // 极具戏剧性的赛博朋克决定库
+        const database = [
+            "立刻去睡觉，宇宙不差你这点贡献。",
+            "拒绝选择。抛个硬币，在它落地前你就会知道答案。",
+            "代码和人，今天必须有一个能跑。去写代码。",
+            "检测到意志力薄弱，建议立刻摄入白水。",
+            "放弃抵抗，顺从你内心的直觉（哪怕它是错的）。",
+            "当前胜率 0.04%，建议按兵不动，原地摸鱼。",
+            "执行命令：立刻起身，向远方凝视 30 秒。",
+            "纠结是没有意义的，量子力学表明你已经两个都选了。",
+            "这个世界上只有两个人一直在注视你，一个八岁的你，一个八十岁的你，一个希望你勇敢开始，一个希望你不留遗憾。",
+            "去做，害怕也做，恐惧也做，迷茫也做，懒惰也做。你可以让一切成为可能。",
+            "大喜要稳，大怒要忍，大祸要等，大悲要静。",
+            "当人生步入顺境时，万物皆会为你铺好了路。",
+            "阅读是为了遗忘，用别人的想法压制自己的想法，以及现实的噪音。",
+            "天下之至柔，驰骋天下之至坚。",
+            "认输，买单，迅速离场。"
+
+
+        ];
+
+        let isShuffling = false;
+
+        // 纯代码合成赛博科技感音效 (Web Audio API)
+        function playLaserSound(isFinal) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+            const ctx = new AudioContext();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            if (isFinal) {
+                // 落地时的沉重低音爆破
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.4);
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.4);
+            } else {
+                // 闪烁时的电磁滴答声
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, ctx.currentTime);
+                gain.gain.setValueAtTime(0.05, ctx.currentTime);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.05);
+            }
+        }
+
+        function initiateOracle() {
+            if (isShuffling) return; // 防止重复点击
+            
+            isShuffling = true;
+            const textDisplay = document.getElementById('result-text');
+            const button = document.getElementById('action-btn');
+            
+            button.innerText = "计算中...";
+            textDisplay.classList.add('shuffling');
+
+            let duration = 2000; // 疯狂闪烁 2 秒
+            let intervalTime = 60; // 每 60 毫秒切一次数字/文本
+            
+            let timer = setInterval(() => {
+                // 模拟黑客帝国的数字流或乱码闪烁
+                textDisplay.innerText = Math.random().toString(16).substring(2, 10).toUpperCase();
+                playLaserSound(false);
+            }, intervalTime);
+
+            // 2秒后停止闪烁，输出最终命运
+            setTimeout(() => {
+                clearInterval(timer);
+                textDisplay.classList.remove('shuffling');
+                
+                // 随机抽取一个戏剧性决定
+                const randomIndex = Math.floor(Math.random() * database.length);
+                textDisplay.innerText = database[randomIndex];
+                
+                // 播放落地音效
+                playLaserSound(true);
+                
+                // 恢复按钮
+                button.innerText = "再次注入";
+                isShuffling = false;
+            }, duration);
+        }
+    </script>
+</body>
+</html>
